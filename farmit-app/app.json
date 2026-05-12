@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "FarmIT Zimbabwe",
+    "slug": "farmit-zimbabwe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "farmit-zimbabwe",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "backgroundColor": "#ffffff",
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
