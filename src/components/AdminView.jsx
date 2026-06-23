@@ -18,7 +18,7 @@ const NAV = [
   { id: 'dashboard',  label: 'Dashboard',    icon: LayoutDashboard },
   { id: 'nodes',      label: 'Sensor Nodes', icon: Cpu,      group: 'Farm Management' },
   { id: 'farmers',    label: 'Farmers',      icon: Users,    group: 'Farm Management' },
-  { id: 'crops',      label: 'Crops',        icon: Leaf,     group: 'Farm Management' },
+  { id: 'crops',      label: 'Maize Plots',  icon: Leaf,     group: 'Farm Management' },
   { id: 'broadcast',  label: 'Broadcast',    icon: Send,     group: 'Communications' },
   { id: 'analytics',  label: 'Analytics',    icon: BarChart3, group: 'Reports' },
   { id: 'settings',   label: 'Settings',     icon: Settings2, group: 'System' },
@@ -94,13 +94,13 @@ function KpiCard({ label, value, sub, icon, accent, trend }) {
     rose:    'bg-rose-50    text-rose-600',
   };
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col gap-3">
-      <div className="flex items-start justify-between">
+    <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col items-center text-center gap-3">
+      <div className="flex items-center justify-center w-full relative">
         <div className={cn('p-2.5 rounded-xl', accents[accent])}>
           {React.cloneElement(icon, { size: 17 })}
         </div>
         {trend && (
-          <div className={cn('flex items-center gap-0.5 text-xs font-semibold', trend === 'up' ? 'text-emerald-600' : 'text-red-500')}>
+          <div className={cn('absolute right-0 flex items-center gap-0.5 text-xs font-semibold', trend === 'up' ? 'text-emerald-600' : 'text-red-500')}>
             {trend === 'up'
               ? <ArrowUpRight   className="w-3.5 h-3.5" />
               : <ArrowDownRight className="w-3.5 h-3.5" />}
@@ -339,9 +339,10 @@ function DashboardSection({ nodes, announcements, crops }) {
             <thead className="bg-slate-50 border-b border-slate-100">
               <tr>
                 <Th>Node</Th>
-                <Th>Plot / Crop</Th>
+                <Th>Plot / Variety</Th>
                 <Th>Status</Th>
                 <Th>Temp</Th>
+                <Th>pH</Th>
                 <Th>Moisture</Th>
                 <Th>Battery</Th>
               </tr>
@@ -371,6 +372,13 @@ function DashboardSection({ nodes, announcements, crops }) {
                       <Thermometer className="w-3 h-3 text-orange-400 shrink-0" />
                       <span className="font-semibold text-xs">{node.readings?.temperature}°C</span>
                     </div>
+                  </Td>
+                  <Td>
+                    <span className={cn('font-bold text-xs', 
+                      (node.readings?.soil_ph < 5.5 || node.readings?.soil_ph > 7.5) ? 'text-red-500' : 'text-slate-600'
+                    )}>
+                      {node.readings?.soil_ph ?? '7.0'}
+                    </span>
                   </Td>
                   <Td><MoistureBar value={node.readings?.soil_moisture ?? 0} /></Td>
                   <Td><BatteryBars level={node.battery} /></Td>
@@ -420,14 +428,13 @@ function DashboardSection({ nodes, announcements, crops }) {
             ))}
           </Card>
 
-          {/* Crop summary */}
           <Card className="space-y-2">
-            <p className="text-sm font-semibold text-slate-700 mb-3">Crop Summary</p>
+            <p className="text-sm font-semibold text-slate-700 mb-3">Maize Varieties</p>
             {[
-              { crop: 'Maize (SC403)',    pct: 50, color: 'bg-emerald-500' },
-              { crop: 'Tobacco',          pct: 21, color: 'bg-amber-500'   },
-              { crop: 'Millet',           pct: 26, color: 'bg-violet-500'  },
-              { crop: 'Sorghum',          pct: 17, color: 'bg-orange-500'  },
+              { crop: 'SC403 (Early)',    pct: 50, color: 'bg-emerald-500' },
+              { crop: 'SC719 (Late)',     pct: 21, color: 'bg-amber-500'   },
+              { crop: 'Pannar 53',        pct: 26, color: 'bg-violet-500'  },
+              { crop: 'ZM521 (Drought)',  pct: 17, color: 'bg-orange-500'  },
             ].map(({ crop, pct, color }) => (
               <div key={crop} className="flex items-center gap-2.5">
                 <span className="text-xs text-slate-500 w-24 truncate shrink-0">{crop}</span>
@@ -511,9 +518,10 @@ function NodesSection({ nodes }) {
             <thead className="bg-slate-50 border-b border-slate-100">
               <tr>
                 <Th>Node</Th>
-                <Th>Plot / Crop</Th>
+                <Th>Plot / Variety</Th>
                 <Th>Status</Th>
                 <Th>Temperature</Th>
+                <Th>pH Level</Th>
                 <Th>Humidity</Th>
                 <Th>Soil Moisture</Th>
                 <Th>Battery</Th>
@@ -549,6 +557,13 @@ function NodesSection({ nodes }) {
                       <Thermometer className="w-3.5 h-3.5 text-orange-400 shrink-0" />
                       <span className="font-semibold">{node.readings?.temperature}°C</span>
                     </div>
+                  </Td>
+                  <Td>
+                    <span className={cn('font-bold', 
+                      (node.readings?.soil_ph < 5.5 || node.readings?.soil_ph > 7.5) ? 'text-red-500' : 'text-slate-700'
+                    )}>
+                      {node.readings?.soil_ph ?? '7.0'}
+                    </span>
                   </Td>
                   <Td className="font-semibold">{node.readings?.humidity}%</Td>
                   <Td><MoistureBar value={node.readings?.soil_moisture ?? 0} /></Td>
@@ -638,7 +653,7 @@ function FarmersSection() {
               <Th>District</Th>
               <Th>Plots</Th>
               <Th>Land (Ha)</Th>
-              <Th>Crops</Th>
+              <Th>Maize Varieties</Th>
               <Th>Status</Th>
               <Th></Th>
             </tr>
@@ -696,16 +711,16 @@ function CropsSection({ crops }) {
   return (
     <div className="p-6 space-y-5">
       <PageHeader
-        title="Crops"
-        subtitle={`${crops.length} registered plots`}
-        action={<ActionBtn variant="primary" onClick={() => toast('Add crop — use the farmer app')}><Plus className="w-3.5 h-3.5" /> Register Plot</ActionBtn>}
+        title="Maize Plots"
+        subtitle={`${crops.length} registered maize plots`}
+        action={<ActionBtn variant="primary" onClick={() => toast('Add plot — use the farmer app')}><Plus className="w-3.5 h-3.5" /> Register Plot</ActionBtn>}
       />
       <Card noPad className="overflow-hidden">
         <table className="w-full">
           <thead className="bg-slate-50 border-b border-slate-100">
             <tr>
               <Th>#</Th>
-              <Th>Type / Variety</Th>
+              <Th>Maize Variety</Th>
               <Th>Plot</Th>
               <Th>Sensor</Th>
               <Th>Size (Ha)</Th>
@@ -714,7 +729,7 @@ function CropsSection({ crops }) {
           </thead>
           <tbody className="divide-y divide-slate-50">
             {crops.length === 0 && (
-              <tr><td colSpan={6} className="px-5 py-16 text-center text-sm text-slate-400">No crops registered yet.</td></tr>
+              <tr><td colSpan={6} className="px-5 py-16 text-center text-sm text-slate-400">No maize plots registered yet.</td></tr>
             )}
             {crops.map((c, i) => (
               <tr key={c.id ?? i} className="hover:bg-slate-50/60 transition-colors">
@@ -924,7 +939,7 @@ function AnalyticsSection() {
           <BarChart values={ANALYTICS_DATA.rainfall} labels={ANALYTICS_DATA.labels} color="#6366f1" />
         </Card>
         <Card>
-          <h3 className="text-sm font-semibold text-slate-700 mb-4">Crop Distribution</h3>
+          <h3 className="text-sm font-semibold text-slate-700 mb-4">Variety Distribution</h3>
           <div className="space-y-3">
             {[
               { crop: 'Maize (SC403)', ha: 3.5, pct: 50, color: 'bg-emerald-500' },

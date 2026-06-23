@@ -20,8 +20,16 @@ function loadSession() {
 }
 
 // ── Root App ──────────────────────────────────────────────────────────────────
+const OFFLINE_MODE = true; // false = use XAMPP backend with auth
+
 export default function App() {
-  const [session, setSession] = useState(loadSession);   // null = not logged in
+  const [session, setSession] = useState(() => {
+    const s = loadSession();
+    if (OFFLINE_MODE && !s) {
+      return { username: 'admin', name: 'Offline Admin', role: 'admin' };
+    }
+    return s;
+  });
   const [syncing, setSyncing] = useState(false);
 
   // Data (demo data as default — replaced when XAMPP API responds)

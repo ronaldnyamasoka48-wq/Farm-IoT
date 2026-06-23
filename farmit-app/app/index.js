@@ -71,21 +71,21 @@ const api = {
 const DEMO_NODES = [
   { id: 'NODE_01', name: 'Plot A – Node 1', x: 70,  y: 48,  plot: 'A', crop: 'Maize SC403',      status: 'online',  battery: 4, signal: 4, readings: { temperature: 28.4, humidity: 72, soil_moisture: 35, rain_status: 'Clear'   }, alerts: [] },
   { id: 'NODE_02', name: 'Plot A – Node 2', x: 130, y: 100, plot: 'A', crop: 'Maize SC403',      status: 'warning', battery: 3, signal: 3, readings: { temperature: 29.1, humidity: 68, soil_moisture: 17, rain_status: 'Clear'   }, alerts: [{ type: 'warning', message: 'Soil moisture below threshold (17%)' }] },
-  { id: 'NODE_03', name: 'Plot B – Node 1', x: 310, y: 65,  plot: 'B', crop: 'Tobacco Kutsaga E',status: 'online',  battery: 5, signal: 5, readings: { temperature: 27.2, humidity: 78, soil_moisture: 48, rain_status: 'Drizzle' }, alerts: [] },
-  { id: 'NODE_04', name: 'Plot C – Node 1', x: 310, y: 235, plot: 'C', crop: 'Millet Okashana',  status: 'offline', battery: 1, signal: 1, readings: { temperature: 26.8, humidity: 65, soil_moisture: 28, rain_status: 'Clear'   }, alerts: [{ type: 'error', message: 'Node offline – 4 hours' }, { type: 'error', message: 'Battery critical (8%)' }] },
-  { id: 'NODE_05', name: 'Plot D – Node 1', x: 80,  y: 235, plot: 'D', crop: 'Sorghum SV1',     status: 'online',  battery: 2, signal: 2, readings: { temperature: 31.5, humidity: 58, soil_moisture: 41, rain_status: 'Clear'   }, alerts: [{ type: 'warning', message: 'Temperature elevated (31.5°C)' }] },
+  { id: 'NODE_03', name: 'Plot B – Node 1', x: 310, y: 65,  plot: 'B', crop: 'Maize SC719',      status: 'online',  battery: 5, signal: 5, readings: { temperature: 27.2, humidity: 78, soil_moisture: 48, rain_status: 'Drizzle' }, alerts: [] },
+  { id: 'NODE_04', name: 'Plot C – Node 1', x: 310, y: 235, plot: 'C', crop: 'Maize Pannar 53',  status: 'offline', battery: 1, signal: 1, readings: { temperature: 26.8, humidity: 65, soil_moisture: 28, rain_status: 'Clear'   }, alerts: [{ type: 'error', message: 'Node offline – 4 hours' }, { type: 'error', message: 'Battery critical (8%)' }] },
+  { id: 'NODE_05', name: 'Plot D – Node 1', x: 80,  y: 235, plot: 'D', crop: 'Maize ZM521',     status: 'online',  battery: 2, signal: 2, readings: { temperature: 31.5, humidity: 58, soil_moisture: 41, rain_status: 'Clear'   }, alerts: [{ type: 'warning', message: 'Temperature elevated (31.5°C)' }] },
 ];
 
 const DEMO_ANN = [
-  { id: 'a1', title: 'GMB Procurement Drive',       content: 'GMB is now accepting early crop deliveries at all provincial depots. Prices reviewed upward for 2024/25.',  created_at: '2024-12-01T08:00:00Z' },
-  { id: 'a2', title: 'Fertilizer Subsidy Available', content: 'AGRITEX offices are processing subsidy applications. Bring your farming registration card.',                  created_at: '2024-11-28T09:30:00Z' },
+  { id: 'a1', title: 'GMB Maize Procurement Drive',       content: 'GMB is now accepting early maize deliveries at all provincial depots. Prices reviewed upward for 2024/25 harvest.',  created_at: '2024-12-01T08:00:00Z' },
+  { id: 'a2', title: 'Maize Fertilizer Subsidy',          content: 'AGRITEX offices are processing Ammonium Nitrate subsidy applications specifically for maize farmers.',                  created_at: '2024-11-28T09:30:00Z' },
 ];
 
 const DEMO_CROPS = [
   { id: 'C1', type: 'Maize',   variety: 'SC403',     planted_date: '2024-10-15', sensor_id: 'NODE_01', plot: 'A', size: '2.0' },
-  { id: 'C2', type: 'Tobacco', variety: 'Kutsaga E', planted_date: '2024-09-20', sensor_id: 'NODE_03', plot: 'B', size: '1.5' },
-  { id: 'C3', type: 'Millet',  variety: 'Okashana',  planted_date: '2024-11-01', sensor_id: 'NODE_04', plot: 'C', size: '1.8' },
-  { id: 'C4', type: 'Sorghum', variety: 'SV1',       planted_date: '2024-11-10', sensor_id: 'NODE_05', plot: 'D', size: '1.2' },
+  { id: 'C2', type: 'Maize',   variety: 'SC719',     planted_date: '2024-09-20', sensor_id: 'NODE_03', plot: 'B', size: '1.5' },
+  { id: 'C3', type: 'Maize',   variety: 'Pannar 53', planted_date: '2024-11-01', sensor_id: 'NODE_04', plot: 'C', size: '1.8' },
+  { id: 'C4', type: 'Maize',   variety: 'ZM521',     planted_date: '2024-11-10', sensor_id: 'NODE_05', plot: 'D', size: '1.2' },
 ];
 
 // ── Root App ──────────────────────────────────────────────────────────────────
@@ -193,43 +193,43 @@ function HomeTab({ reading, nodes, announcements }) {
 
   return (
     <ScrollView style={s.scroll} contentContainerStyle={s.pad} showsVerticalScrollIndicator={false}>
-      <Text style={s.pageTitle}>Hello, Farmer</Text>
-      <Text style={s.pageSub}>Zimbabwe's fields at a glance</Text>
+      <Text style={[s.pageTitle, { textAlign: 'center' }]}>Hello, Farmer</Text>
+      <Text style={[s.pageSub, { textAlign: 'center' }]}>Zimbabwe's fields at a glance</Text>
 
       <View style={s.grid2}>
         <ReadingCard label="Temperature"   value={`${reading.temperature}°C`}    icon={<Thermometer size={17} color={C.orange500} />} bg={C.orange50} warn={reading.temperature > 35} />
+        <ReadingCard label="Soil pH"      value={`${reading.soil_ph ?? '7.0'}`}  icon={<Leaf        size={17} color={C.accent}      />} bg={C.emerald50} warn={reading.soil_ph < 5.5 || reading.soil_ph > 7.5} />
         <ReadingCard label="Soil Moisture" value={`${reading.soil_moisture}%`}   icon={<Droplets    size={17} color={C.blue500}   />} bg={C.blue50}   warn={reading.soil_moisture < 20} />
-        <ReadingCard label="Humidity"      value={`${reading.humidity}%`}         icon={<Wind        size={17} color={C.violet500} />} bg={C.violet50} />
         <ReadingCard label="Rain Status"   value={reading.rain_status || 'Clear'} icon={<CloudRain   size={17} color={C.slate500}  />} bg={C.slate100} />
       </View>
 
-      <View style={s.chipRow}>
+      <View style={[s.chipRow, { justifyContent: 'center' }]}>
         <Chip label={`${online} Online`} color={C.accent} bg={C.emerald50} />
         {warning > 0 && <Chip label={`${warning} Warning`} color={C.amber500} bg={C.amber50} />}
         {offline > 0 && <Chip label={`${offline} Offline`} color={C.red500}   bg={C.red50}   />}
       </View>
 
-      <TouchableOpacity onPress={handleAI} disabled={aiLoading} style={s.aiBanner}>
-        <View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 4 }}>
+      <TouchableOpacity onPress={handleAI} disabled={aiLoading} style={[s.aiBanner, { flexDirection: 'column', textAlign: 'center' }]}>
+        <View style={{ alignItems: 'center' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 6 }}>
             <Sparkles size={12} color="rgba(255,255,255,0.85)" />
             <Text style={s.aiTag}>AI Agronomist</Text>
           </View>
-          <Text style={s.aiBannerTitle}>Get Smart Advisory</Text>
-          <Text style={s.aiBannerSub}>Powered by farm sensor data</Text>
+          <Text style={[s.aiBannerTitle, { textAlign: 'center' }]}>Get Smart Advisory</Text>
+          <Text style={[s.aiBannerSub, { textAlign: 'center' }]}>Powered by farm sensor data</Text>
         </View>
-        <View style={s.aiFab}>
+        <View style={[s.aiFab, { marginTop: 16 }]}>
           {aiLoading ? <ActivityIndicator color={C.white} size="small" /> : <ChevronRight size={22} color={C.white} />}
         </View>
       </TouchableOpacity>
 
-      <Text style={s.sectionTitle}>Announcements</Text>
+      <Text style={[s.sectionTitle, { textAlign: 'center' }]}>Announcements</Text>
       {announcements.map((a, i) => (
-        <View key={a.id ?? i} style={s.annCard}>
-          <View style={s.annIcon}><Bell size={15} color={C.primary} /></View>
-          <View style={{ flex: 1 }}>
-            <Text style={s.annTitle}>{a.title}</Text>
-            <Text style={s.annBody} numberOfLines={3}>{a.content}</Text>
+        <View key={a.id ?? i} style={[s.annCard, { flexDirection: 'column', alignItems: 'center', textAlign: 'center' }]}>
+          <View style={[s.annIcon, { marginBottom: 10 }]}><Bell size={15} color={C.primary} /></View>
+          <View style={{ flex: 1, alignItems: 'center' }}>
+            <Text style={[s.annTitle, { textAlign: 'center' }]}>{a.title}</Text>
+            <Text style={[s.annBody, { textAlign: 'center' }]} numberOfLines={3}>{a.content}</Text>
           </View>
         </View>
       ))}
@@ -288,10 +288,10 @@ function MapTab({ nodes }) {
           <Rect x={222} y={172} width={176} height={126} fill="#ede9fe" stroke="#7c3aed" strokeWidth={1.5} rx={6} />
           <Rect x={2}   y={172} width={176} height={126} fill="#ffedd5" stroke="#ea580c" strokeWidth={1.5} rx={6} />
           {/* Plot labels */}
-          <SvgText x={12}  y={22}  fontSize={9} fill="#166534" fontWeight="600">Plot A · Maize</SvgText>
-          <SvgText x={232} y={22}  fontSize={9} fill="#92400e" fontWeight="600">Plot B · Tobacco</SvgText>
-          <SvgText x={232} y={192} fontSize={9} fill="#4c1d95" fontWeight="600">Plot C · Millet</SvgText>
-          <SvgText x={12}  y={192} fontSize={9} fill="#7c2d12" fontWeight="600">Plot D · Sorghum</SvgText>
+          <SvgText x={12}  y={22}  fontSize={9} fill="#166534" fontWeight="600">Plot A · Maize SC403</SvgText>
+          <SvgText x={232} y={22}  fontSize={9} fill="#92400e" fontWeight="600">Plot B · Maize SC719</SvgText>
+          <SvgText x={232} y={192} fontSize={9} fill="#4c1d95" fontWeight="600">Plot C · Maize Pannar</SvgText>
+          <SvgText x={12}  y={192} fontSize={9} fill="#7c2d12" fontWeight="600">Plot D · Maize ZM521</SvgText>
           {/* Roads */}
           <Rect x={178} y={0}   width={44}  height={300} fill="#cbd5e1" />
           <Rect x={0}   y={128} width={400} height={44}  fill="#cbd5e1" />
@@ -358,7 +358,7 @@ function NodeDetail({ node, onClose }) {
 
       <View style={s.grid2}>
         <MiniCard label="Temperature"   value={`${r.temperature}°C`}    icon={<Thermometer size={13} color={C.orange500} />} />
-        <MiniCard label="Humidity"      value={`${r.humidity}%`}         icon={<Wind        size={13} color={C.violet500} />} />
+        <MiniCard label="Soil pH"       value={`${r.soil_ph ?? '7.0'}`}  icon={<Leaf        size={13} color={C.accent}      />} warn={r.soil_ph < 5.5 || r.soil_ph > 7.5} />
         <MiniCard label="Soil Moisture" value={`${r.soil_moisture}%`}   icon={<Droplets    size={13} color={C.blue500}   />} warn={r.soil_moisture < 20} />
         <MiniCard label="Rain"          value={r.rain_status || 'Clear'} icon={<CloudRain   size={13} color={C.slate500}  />} />
       </View>
@@ -427,7 +427,7 @@ function ProfileTab({ crops, nodes }) {
         ))}
       </View>
 
-      <Text style={s.sectionTitle}>Registered Crops</Text>
+      <Text style={s.sectionTitle}>Maize Plots</Text>
       {crops.map((c, i) => (
         <View key={c.id ?? i} style={s.cropRow}>
           <View style={s.cropIcon}><Leaf size={15} color={C.primary} /></View>
@@ -444,7 +444,7 @@ function ProfileTab({ crops, nodes }) {
 
 // ── Add Tab ───────────────────────────────────────────────────────────────────
 function AddTab({ onDone }) {
-  const [type, setType]       = useState('');
+  const [type, setType]       = useState('Maize');
   const [variety, setVariety] = useState('');
   const [plot, setPlot]       = useState('A');
   const [size, setSize]       = useState('');
@@ -467,13 +467,13 @@ function AddTab({ onDone }) {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView style={s.scroll} contentContainerStyle={s.pad} keyboardShouldPersistTaps="handled">
-        <Text style={s.pageTitle}>Register Crop</Text>
-        <Text style={s.pageSub}>Add a new crop to your farm</Text>
-        {done && <View style={s.successBanner}><Text style={{ fontSize: 13, fontWeight: '700', color: C.accent }}>Crop registered successfully</Text></View>}
+        <Text style={s.pageTitle}>Register Maize Plot</Text>
+        <Text style={s.pageSub}>Add a new maize plot to your farm</Text>
+        {done && <View style={s.successBanner}><Text style={{ fontSize: 13, fontWeight: '700', color: C.accent }}>Maize plot registered successfully</Text></View>}
 
         <View style={s.formCard}>
-          <FF label="Crop Type" placeholder="e.g. Maize"  value={type}    onChange={setType} />
-          <FF label="Variety"   placeholder="e.g. SC403"  value={variety} onChange={setVariety} />
+          <FF label="Crop Type" placeholder="Maize"  value={type}    onChange={setType} />
+          <FF label="Maize Variety"   placeholder="e.g. SC403"  value={variety} onChange={setVariety} />
           <FF label="Size (Ha)" placeholder="e.g. 2.0"    value={size}    onChange={setSize} keyboard="decimal-pad" />
 
           <Text style={s.formLabel}>Plot</Text>
@@ -495,7 +495,7 @@ function AddTab({ onDone }) {
           </View>
 
           <TouchableOpacity onPress={submit} disabled={loading} style={s.primaryBtn}>
-            {loading ? <ActivityIndicator color={C.white} /> : <Text style={s.primaryBtnText}>Register Crop</Text>}
+            {loading ? <ActivityIndicator color={C.white} /> : <Text style={s.primaryBtnText}>Register Maize Plot</Text>}
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -602,19 +602,19 @@ function AdminTab({ nodes, announcements }) {
 function ReadingCard({ label, value, icon, bg, warn }) {
   return (
     <View style={[s.readCard, warn && { borderColor: C.red500 + '60', backgroundColor: C.red50 }]}>
-      <View style={[s.readIcon, { backgroundColor: bg }]}>{icon}</View>
-      <Text style={s.readLabel}>{label}</Text>
-      <Text style={[s.readValue, warn && { color: C.red500 }]}>{value}</Text>
+      <View style={[s.readIcon, { backgroundColor: bg, alignSelf: 'center' }]}>{icon}</View>
+      <Text style={[s.readLabel, { textAlign: 'center' }]}>{label}</Text>
+      <Text style={[s.readValue, { textAlign: 'center' }, warn && { color: C.red500 }]}>{value}</Text>
     </View>
   );
 }
 
 function MiniCard({ label, value, icon, warn }) {
   return (
-    <View style={[s.miniCard, warn && { borderColor: C.red500 + '50', backgroundColor: C.red50 }]}>
+    <View style={[s.miniCard, { alignItems: 'center' }, warn && { borderColor: C.red500 + '50', backgroundColor: C.red50 }]}>
       {icon}
-      <Text style={[{ fontSize: 9, fontWeight: '700', color: warn ? C.red500 : C.slate400, textTransform: 'uppercase' }]}>{label}</Text>
-      <Text style={[{ fontSize: 15, fontWeight: '800', color: warn ? C.red500 : C.slate800 }]}>{value}</Text>
+      <Text style={[{ fontSize: 9, fontWeight: '700', color: warn ? C.red500 : C.slate400, textTransform: 'uppercase', textAlign: 'center' }]}>{label}</Text>
+      <Text style={[{ fontSize: 15, fontWeight: '800', color: warn ? C.red500 : C.slate800, textAlign: 'center' }]}>{value}</Text>
     </View>
   );
 }
@@ -731,9 +731,9 @@ const s = StyleSheet.create({
 
   successBanner: { backgroundColor: C.emerald50, borderRadius: 12, borderWidth: 1, borderColor: '#a7f3d0', padding: 11, marginBottom: 14, alignItems: 'center' },
 
-  kpiBox: { flex: 1, minWidth: '46%', backgroundColor: C.white, borderRadius: 13, borderWidth: 1, borderColor: C.border, padding: 13 },
-  kpiVal: { fontSize: 19, fontWeight: '800', marginBottom: 2 },
-  kpiLbl: { fontSize: 9, fontWeight: '600', color: C.slate400, textTransform: 'uppercase' },
+  kpiBox: { flex: 1, minWidth: '46%', backgroundColor: C.white, borderRadius: 13, borderWidth: 1, borderColor: C.border, padding: 13, alignItems: 'center' },
+  kpiVal: { fontSize: 19, fontWeight: '800', marginBottom: 2, textAlign: 'center' },
+  kpiLbl: { fontSize: 9, fontWeight: '600', color: C.slate400, textTransform: 'uppercase', textAlign: 'center' },
 
   nodeRow:     { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.white, borderRadius: 13, borderWidth: 1, borderColor: C.border, padding: 13, marginBottom: 8 },
   nodeRowIcon: { width: 34, height: 34, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },

@@ -34,6 +34,7 @@ try {
             temperature  DECIMAL(5,2)    DEFAULT 0,
             humidity     DECIMAL(5,2)    DEFAULT 0,
             soil_moisture DECIMAL(5,2)  DEFAULT 0,
+            soil_ph      DECIMAL(4,2)    DEFAULT 7.0,
             rain_status  VARCHAR(50)     DEFAULT 'Clear',
             created_at   TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
             INDEX idx_thing (thing_id),

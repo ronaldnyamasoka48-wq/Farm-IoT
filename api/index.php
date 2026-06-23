@@ -68,14 +68,15 @@ function handle_readings(PDO $pdo, string $method): void {
     } elseif ($method === 'POST') {
         $d = json_input();
         $s = $pdo->prepare(
-            'INSERT INTO readings (thing_id, temperature, humidity, soil_moisture, rain_status)
-             VALUES (?, ?, ?, ?, ?)'
+            'INSERT INTO readings (thing_id, temperature, humidity, soil_moisture, soil_ph, rain_status)
+             VALUES (?, ?, ?, ?, ?, ?)'
         );
         $s->execute([
             $d['thing_id']     ?? 'NODE_01',
             $d['temperature']   ?? 0,
             $d['humidity']      ?? 0,
             $d['soil_moisture'] ?? 0,
+            $d['soil_ph']       ?? 7.0,
             $d['rain_status']   ?? 'Clear',
         ]);
         echo json_encode(['id' => $pdo->lastInsertId(), 'message' => 'Reading saved']);

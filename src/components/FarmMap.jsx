@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Thermometer, Droplets, Wind, CloudRain,
-  Battery, Wifi, AlertTriangle, CheckCircle2, X
+  Battery, Wifi, AlertTriangle, CheckCircle2, X, Leaf
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 
@@ -11,9 +11,9 @@ const STATUS_RING  = { online: '#bbf7d0', warning: '#fde68a', offline: '#fecaca'
 
 const PLOT = {
   A: { fill: '#f0fdf4', stroke: '#86efac', label: '#15803d', name: 'Maize SC403 · 2.0 Ha' },
-  B: { fill: '#fffbeb', stroke: '#fcd34d', label: '#92400e', name: 'Tobacco Kutsaga E · 1.5 Ha' },
-  C: { fill: '#f5f3ff', stroke: '#c4b5fd', label: '#4c1d95', name: 'Millet Okashana · 1.8 Ha' },
-  D: { fill: '#fff7ed', stroke: '#fdba74', label: '#7c2d12', name: 'Sorghum SV1 · 1.2 Ha' },
+  B: { fill: '#fffbeb', stroke: '#fcd34d', label: '#92400e', name: 'Maize SC719 · 1.5 Ha' },
+  C: { fill: '#f5f3ff', stroke: '#c4b5fd', label: '#4c1d95', name: 'Maize Pannar 53 · 1.8 Ha' },
+  D: { fill: '#fff7ed', stroke: '#fdba74', label: '#7c2d12', name: 'Maize ZM521 · 1.2 Ha' },
 };
 
 function BatteryBars({ level }) {
@@ -45,7 +45,7 @@ function NodeDetail({ node, onClose }) {
   const r = node.readings;
   const readings = [
     { icon: <Thermometer className="w-4 h-4 text-orange-500" />, label: 'Temperature', value: `${r.temperature}°C`, bg: 'bg-orange-50', warn: r.temperature > 30 },
-    { icon: <Wind className="w-4 h-4 text-teal-500" />,         label: 'Humidity',    value: `${r.humidity}%`,      bg: 'bg-teal-50',   warn: r.humidity > 85 },
+    { icon: <Leaf className="w-4 h-4 text-emerald-500" />,      label: 'Soil pH',     value: `${r.soil_ph ?? '7.0'}`, bg: 'bg-emerald-50',warn: r.soil_ph < 5.5 || r.soil_ph > 7.5 },
     { icon: <Droplets className="w-4 h-4 text-blue-500" />,     label: 'Soil Moisture',value: `${r.soil_moisture}%`,bg: 'bg-blue-50',   warn: r.soil_moisture < 20 },
     { icon: <CloudRain className="w-4 h-4 text-indigo-500" />,  label: 'Rain Status',  value: r.rain_status,         bg: 'bg-indigo-50', warn: false },
   ];
